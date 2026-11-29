@@ -20,6 +20,8 @@ app.get("/", (c) => {
 //hade flera routes funnits, typ users.js, hade det kunnat stå /users istället eller tillsammans om det ska hämtas
 app.route("/games", games);
 
+const port = Number(process.env.PORT) || 3000;
+
 serve({
     fetch: app.fetch,
     port: port,
