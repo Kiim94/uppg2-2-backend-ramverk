@@ -20,7 +20,7 @@ app.use(prettyJSON({
 }));
 
 app.get("/", (c) => {
-    return c.json({ message: "Backend is running! Check /games!"});
+    return c.json({ message: "Backend is running! Check /games! Render has been used, it can be sleepy."});
 })
 
 //koppla in routes
