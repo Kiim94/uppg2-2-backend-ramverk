@@ -2,6 +2,7 @@
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono';
 import { cors } from "hono/cors";
+import {prettyJSON} from "hono/pretty-json";
 
 //importera routes
 import games from "./routes/games.js";
@@ -11,6 +12,9 @@ const app = new Hono()
 //koppling till webbplats. Enligt hono ska detta läggas INNAN routes
 //ingen frontend kopplat just nu
 app.use("*", cors());
+
+//test av prettyJSON
+app.use(prettyJSON({force: true}));
 
 app.get("/", (c) => {
     return c.json({ message: "Backend is running! Check /games!"});
