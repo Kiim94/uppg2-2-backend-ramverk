@@ -19,6 +19,20 @@ app.get("/", async (c) => {
     return c.json(games);
 });
 
+app.get("/:id", async (c) => {
+    const id = c.req.param("id");
+    if(!ObjectId.isValid(id)){
+        return c.json({ message: "Invalid game ID!"}, 400);
+    }
+
+    const game = await db.collection("my_games").findOne({ _id: new ObjectId(id)});
+
+    if(!game){
+        return c.json({ message: "Game not found!"}, 404)
+    }
+    return c.json(game);
+});
+
 //post route
 app.post("/", zValidator("json", gameSchema), async (c) => {
     const gameData = c.req.valid("json");
