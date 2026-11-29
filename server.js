@@ -14,7 +14,10 @@ const app = new Hono()
 app.use("*", cors());
 
 //test av prettyJSON
-app.use(prettyJSON({force: true}));
+app.use(prettyJSON({
+    force: true,
+    space:4
+}));
 
 app.get("/", (c) => {
     return c.json({ message: "Backend is running! Check /games!"});
