@@ -83,3 +83,9 @@ om den använder gratis-versionen och är inaktiv för länge.
 
 ## Testning
 CRUD-funktionaliteten för API:et har testats via Postman. Validering av felaktig data har även testats.
+
+## Klona repository
+För att klona detta repo ange detta:
+```
+git clone https://github.com/Kiim94/uppg2-2-backend-ramverk.git
+```
