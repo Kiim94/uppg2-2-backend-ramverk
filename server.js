@@ -7,10 +7,11 @@ import {prettyJSON} from "hono/pretty-json";
 //importera routes
 import games from "./routes/games.js";
 
-const app = new Hono()
+//instans av nytt Hono-objekt för att kunna använda funktioner implementerade i Hono
+const app = new Hono();
 
 //koppling till webbplats. Enligt hono ska detta läggas INNAN routes
-//ingen frontend kopplat just nu
+//ingen frontend kopplat just nu, så nedan är "tom"
 app.use("*", cors());
 
 //test av prettyJSON
@@ -29,11 +30,13 @@ app.route("/games", games);
 
 const port = Number(process.env.PORT) || 3000;
 
+//som express app.listen: 
+//serve startar servern. Lyssnar efter inkommande HTTP-anrop
 serve({
-    fetch: app.fetch,
-    port: port,
-}, (info) => {
+    fetch: app.fetch, //hantera request som kommer in
+    port: port, //anger vilken port som lyssnas på
+}, (info) => { //visa info om vad som lyssnas på. info är valfritt namn
     console.log(`Server is running on port ${info.port}`)
-})
+});
 
 //för att uppdatera med $set: https://www.mongodb.com/docs/manual/reference/operator/update/set/
